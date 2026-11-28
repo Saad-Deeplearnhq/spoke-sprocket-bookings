@@ -43,8 +43,15 @@
         </div>
         <div class="date-time">
           <div class="field">
-            <label for="date">Date</label>
-            <input id="date" name="date" type="date" required>
+            <label for="month">Month</label>
+            <input id="month" type="month" required>
+          </div>
+          <div class="field">
+            <label for="date">Day</label>
+            <select id="date" name="date" required>
+              <option value="">Choose a day</option>
+            </select>
+            <small>We are closed on Sundays.</small>
           </div>
           <div class="field">
             <label for="time">Time</label>

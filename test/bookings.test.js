@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { createApp } from '../app.js';
 import { openDatabase } from '../database.js';
 import { seedIfEmpty } from '../sample-bookings.js';
@@ -28,6 +30,13 @@ async function setup(t) {
   return { database, request, post, patch };
 }
 
+function bookingYear() {
+  // What this does: keep the existing booking examples on days when the shop is open.
+  let year = new Date().getFullYear() + 2;
+  while (new Date(year, 5, 1).getDay() === 0 || new Date(year, 6, 1).getDay() === 0) year++;
+  return year;
+}
+
 function booking(changes = {}) {
   return {
     name: 'Alex Rider',
@@ -35,11 +44,77 @@ function booking(changes = {}) {
     bike: 'Blue road bike',
     service: 'Brake fix',
     branch: 'Downtown',
-    date: `${new Date().getFullYear() + 2}-06-15`,
+    date: `${bookingYear()}-06-15`,
     time: '10:30',
     ...changes,
   };
 }
+
+test('should omit Sundays when choosing days in a month', async (t) => {
+  // What this does: check the day choices after changing or clearing the month.
+  await setup(t);
+  const month = new EventTarget();
+  month.value = '';
+  const date = {
+    children: [],
+    add(option) { this.children.push(option); },
+    replaceChildren(...options) { this.children = options; },
+  };
+  const form = {
+    elements: { service: { add() {} }, branch: { add() {} } },
+    addEventListener() {},
+  };
+  const elements = { 'booking-form': form, message: {}, submit: {}, month, date };
+  const source = await readFile(new URL('../public/booking.js', import.meta.url), 'utf8');
+  runInNewContext(source, {
+    document: { querySelector: (selector) => elements[selector.slice(1)] },
+    Option: class {
+      constructor(text, value) {
+        // What this does: represent a choice in the day list.
+        this.text = text;
+        this.value = value;
+      }
+    },
+    fetch: async () => ({ ok: true, json: async () => [] }),
+  });
+
+  for (const chosenMonth of ['2028-02', '2028-03']) {
+    month.value = chosenMonth;
+    month.dispatchEvent(new Event('input'));
+    const choices = date.children.slice(1).map((option) => option.value);
+    const expected = [];
+    for (let day = 1; day <= 31; day++) {
+      const value = `${chosenMonth}-${String(day).padStart(2, '0')}`;
+      const parsed = new Date(`${value}T00:00:00Z`);
+      if (!Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+          && parsed.getUTCDay() !== 0) expected.push(value);
+    }
+    assert.deepEqual(choices, expected);
+  }
+  month.value = '';
+  month.dispatchEvent(new Event('change'));
+  assert.deepEqual(date.children.map((option) => option.value), ['']);
+});
+
+test('should reject Sunday bookings and accept the surrounding days', async (t) => {
+  // What this does: check the shop closure without blocking Saturday or Monday.
+  const { post, request } = await setup(t);
+  const sunday = new Date();
+  sunday.setDate(sunday.getDate() + 14 + (7 - sunday.getDay()) % 7);
+  const dateFor = (offset) => {
+    // What this does: format a nearby local calendar day for a booking.
+    const day = new Date(sunday);
+    day.setDate(day.getDate() + offset);
+    return [day.getFullYear(), String(day.getMonth() + 1).padStart(2, '0'),
+      String(day.getDate()).padStart(2, '0')].join('-');
+  };
+  const response = await post(booking({ date: dateFor(0) }));
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).error, /closed on sundays/i);
+  assert.deepEqual(await (await request('/api/bookings')).json(), []);
+  assert.equal((await post(booking({ date: dateFor(-1) }))).status, 201);
+  assert.equal((await post(booking({ date: dateFor(1) }))).status, 201);
+});
 
 test('should list the available branches', async (t) => {
   const { request } = await setup(t);
@@ -117,7 +192,7 @@ test('rejects missing fields, invalid choices and invalid or past appointments',
 
 test('lists soonest first and searches name, phone and bike as literal text', async (t) => {
   const { request, post } = await setup(t);
-  const year = new Date().getFullYear() + 2;
+  const year = bookingYear();
   for (const input of [
     booking({ name: 'Taylor', phone: '123-456', bike: 'Red bike', date: `${year}-07-01`, time: '12:00' }),
     booking({ name: 'Élodie', phone: '789-000', bike: 'Blue 100% bike', date: `${year}-06-01`, time: '10:00' }),

@@ -84,6 +84,9 @@ export function createApp(database) {
     if (!validFutureAppointment(date, time)) {
       return res.status(400).json({ error: 'Please choose a valid future date and time.' });
     }
+    if (new Date(`${date}T12:00:00`).getDay() === 0) {
+      return res.status(400).json({ error: 'The shop is closed on Sundays. Please choose another day.' });
+    }
     const result = createBooking.run(...values);
     res.status(201).json({ id: Number(result.lastInsertRowid) });
   });

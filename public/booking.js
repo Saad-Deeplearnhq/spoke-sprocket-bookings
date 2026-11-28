@@ -1,6 +1,27 @@
 const form = document.querySelector('#booking-form');
 const message = document.querySelector('#message');
 const submitButton = document.querySelector('#submit');
+const month = document.querySelector('#month');
+const date = document.querySelector('#date');
+
+function updateDays() {
+  // What this does: offer every day in the chosen month except Sundays.
+  date.replaceChildren(new Option('Choose a day', ''));
+  if (!/^\d{4}-\d{2}$/.test(month.value)) return;
+
+  const [year, monthNumber] = month.value.split('-').map(Number);
+  for (let day = 1; day <= 31; day++) {
+    const calendarDay = new Date(0);
+    calendarDay.setUTCFullYear(year, monthNumber - 1, day);
+    if (calendarDay.getUTCMonth() !== monthNumber - 1) break;
+    if (calendarDay.getUTCDay() !== 0) {
+      date.add(new Option(String(day), `${month.value}-${String(day).padStart(2, '0')}`));
+    }
+  }
+}
+
+month.addEventListener('input', updateDays);
+month.addEventListener('change', updateDays);
 
 async function loadChoices() {
   try {
@@ -55,6 +76,7 @@ form.addEventListener('submit', async (event) => {
     }
     message.textContent = `Thank you! Your booking number is ${result.id}.`;
     form.reset();
+    updateDays();
   } catch (error) {
     message.textContent = error instanceof TypeError
       ? 'Could not reach the server. Please try again.'
