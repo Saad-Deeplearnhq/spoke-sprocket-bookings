@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a repair | Spoke &amp; Sprocket</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/booking.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">Spoke &amp; Sprocket</p>
+        <h1>Book a bike repair</h1>
+        <p>Tell us about your bike and choose a time that works for you.</p>
+        <nav aria-label="Pages"><a href="/staff.html">Staff bookings</a></nav>
+      </header>
+
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="bike">Bike</label>
+          <input id="bike" name="bike" placeholder="e.g. Blue Trek road bike" required>
+        </div>
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="branch">Shop branch</label>
+          <select id="branch" name="branch" required>
+            <option value="">Choose a branch</option>
+          </select>
+        </div>
+        <div class="date-time">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <input id="time" name="time" type="time" required>
+          </div>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+        <button id="submit" type="submit" disabled>Book repair</button>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff bookings, Spoke and Sprocket</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/staff.js"></script>
+  </head>
+  <body>
+    <main class="staff-page">
+      <header>
+        <p class="brand">Spoke &amp; Sprocket</p>
+        <h1>Staff bookings</h1>
+        <p>Bookings are listed with the soonest appointment first.</p>
+        <nav aria-label="Pages"><a href="/">Customer booking page</a></nav>
+      </header>
+
+      <div class="booking-filters">
+        <div class="field search-field">
+          <label for="search">Search by customer name, phone or bike</label>
+          <input id="search" type="search" autocomplete="off" disabled>
+        </div>
+        <div class="field branch-field">
+          <label for="branch-filter">Shop branch</label>
+          <select id="branch-filter" disabled>
+            <option value="">All branches</option>
+          </select>
+        </div>
+      </div>
+      <p id="staff-message" role="status" aria-live="polite">Loading bookings...</p>
+      <p id="status-summary" class="status-summary" aria-live="polite"></p>
+      <div class="table-container">
+        <table>
+          <caption>Repair bookings</caption>
+          <thead>
+            <tr>
+              <th scope="col">Booking</th>
+              <th scope="col">Date and time</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Bike</th>
+              <th scope="col">Service</th>
+              <th scope="col">Branch</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookings"></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #23322a;
+  background: #f3f5ef;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 620px;
+  margin: auto;
+}
+
+.staff-page {
+  max-width: 1400px;
+}
+
+.booking-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: end;
+}
+
+.search-field {
+  flex: 1 1 300px;
+  max-width: 420px;
+}
+
+.branch-field {
+  flex: 0 1 200px;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+.brand {
+  color: #356d4e;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+form {
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #dce5d9;
+  border-radius: 0.75rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+}
+
+input, select {
+  border: 1px solid #9aaca0;
+  border-radius: 0.35rem;
+  background: white;
+}
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #dce5d9;
+  border-radius: 0.75rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+th, td {
+  padding: 0.75rem;
+  border-top: 1px solid #dce5d9;
+  text-align: left;
+  vertical-align: top;
+}
+
+td select {
+  min-width: 10rem;
+}
+
+.status-feedback {
+  min-width: 10rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+}
+
+.status-feedback:empty {
+  display: none;
+}
+
+.date-time {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 1rem;
+}
+
+button {
+  border: 0;
+  border-radius: 0.35rem;
+  color: white;
+  background: #285d3e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message:empty {
+  display: none;
+}
+
+.status-summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.status-summary:empty {
+  display: none;
+}

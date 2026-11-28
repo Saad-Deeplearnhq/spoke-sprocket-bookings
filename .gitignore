@@ -1,0 +1,5 @@
+node_modules/
+bookings.sqlite
+bookings.sqlite-journal
+bookings.sqlite-shm
+bookings.sqlite-wal
