@@ -48,6 +48,14 @@ test('should list the available branches', async (t) => {
   assert.deepEqual(await response.json(), ['Downtown', 'Riverside', 'Hillcrest']);
 });
 
+test('should show the shop phone number at the bottom of the booking page', async (t) => {
+  const { request } = await setup(t);
+  const response = await request('/');
+  const page = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(page, /<footer>\s*<p>Call us: <a href="tel:555-0100">555-0100<\/a><\/p>\s*<\/footer>/);
+});
+
 test('creates and retrieves a booking with its saved number and default status', async (t) => {
   const { request, post } = await setup(t);
   const response = await post(booking({ name: '  Alex Rider  ' }));
