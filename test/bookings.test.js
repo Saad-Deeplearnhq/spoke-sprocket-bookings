@@ -48,6 +48,14 @@ test('should list the available branches', async (t) => {
   assert.deepEqual(await response.json(), ['Downtown', 'Riverside', 'Hillcrest']);
 });
 
+test('should list chain replacement as an available service', async (t) => {
+  // What this does: confirm customers can choose chain replacement when booking.
+  const { request } = await setup(t);
+  const response = await request('/api/services');
+  assert.equal(response.status, 200);
+  assert.ok((await response.json()).includes('Chain replacement'));
+});
+
 test('creates and retrieves a booking with its saved number and default status', async (t) => {
   const { request, post } = await setup(t);
   const response = await post(booking({ name: '  Alex Rider  ' }));

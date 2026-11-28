@@ -2,7 +2,7 @@ export const services = [
   'Basic tune-up',
   'Brake fix',
   'Tyre change',
-  'Chain replace',
+  'Chain replacement',
   'Gear adjustment',
   'Wheel truing',
 ];

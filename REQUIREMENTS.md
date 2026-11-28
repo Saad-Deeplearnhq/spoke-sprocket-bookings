@@ -9,7 +9,7 @@ A small web app for our three bike-repair shops. Customers book a repair online,
 
 ## Customers
 - A form to book a repair: name, phone, bike (free text, e.g. "Blue Trek road bike"), service, shop branch, date and time.
-- Services: Basic tune-up, Brake fix, Tyre change, Chain replace, Gear adjustment, Wheel truing.
+- Services: Basic tune-up, Brake fix, Tyre change, Chain replacement, Gear adjustment, Wheel truing.
 - Branches: Downtown, Riverside, Hillcrest.
 - After booking they see a thank-you message with their booking number. If something is missing they see a clear message.
 
