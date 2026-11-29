@@ -25,7 +25,14 @@ class Element extends EventTarget {
   setAttribute() {}
 }
 
-test('staff branch and search filters work together and can be reset', async () => {
+test('should show booking counts above filters and apply branch and search filters', async () => {
+  // What this does: confirm the status counts are visible at the top and match loaded bookings.
+  const staffPage = await readFile(new URL('../public/staff.html', import.meta.url), 'utf8');
+  const summaryIndex = staffPage.indexOf('id="status-summary"');
+  const filtersIndex = staffPage.indexOf('class="booking-filters"');
+  assert.ok(summaryIndex >= 0, 'Status summary must exist');
+  assert.ok(filtersIndex > summaryIndex, 'Status summary must appear above filters');
+
   const elements = Object.fromEntries(
     ['bookings', 'staff-message', 'search', 'branch-filter', 'status-summary']
       .map((id) => [id, new Element()]),
@@ -68,6 +75,7 @@ test('staff branch and search filters work together and can be reset', async () 
   assert.deepEqual(branch.children.map((option) => option.value), branches);
   assert.equal(branch.disabled, false);
   assert.deepEqual(visibleIds(), [1, 2, 3]);
+  assert.equal(elements['status-summary'].textContent, '2 booked, 0 in progress, 1 ready, 0 collected.');
 
   branch.value = 'Riverside';
   branch.dispatchEvent(new Event('change'));
