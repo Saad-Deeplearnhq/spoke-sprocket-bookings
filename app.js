@@ -25,6 +25,7 @@ export function createApp(database) {
   const listBookings = database.prepare('SELECT * FROM bookings ORDER BY date, time, id');
   const countBookingsByBranch = database.prepare('SELECT branch, COUNT(*) AS count FROM bookings GROUP BY branch');
   const getBooking = database.prepare('SELECT * FROM bookings WHERE id = ?');
+  const getBookingStatus = database.prepare('SELECT status FROM bookings WHERE id = ?');
   const updateStatus = database.prepare('UPDATE bookings SET status = ? WHERE id = ?');
   const createBooking = database.prepare(`
     INSERT INTO bookings (name, phone, bike, service, branch, date, time)
@@ -68,6 +69,18 @@ export function createApp(database) {
       return res.status(404).json({ error: 'Booking not found.' });
     }
     res.json(booking);
+  });
+
+  app.get('/api/bookings/:id/status', (req, res) => {
+    // What this does: gives a customer the status of one booking number and nothing else.
+    if (!/^\d{1,15}$/.test(req.params.id)) {
+      return res.status(400).json({ error: 'Please enter your booking number using digits only, for example 12.' });
+    }
+    const booking = getBookingStatus.get(Number(req.params.id));
+    if (!booking) {
+      return res.status(404).json({ error: 'We could not find that booking number. Please check it and try again.' });
+    }
+    res.json({ status: booking.status });
   });
 
   app.post('/api/bookings', (req, res) => {

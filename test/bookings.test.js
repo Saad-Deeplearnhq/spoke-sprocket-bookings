@@ -187,3 +187,28 @@ test('does not seed a database containing a real booking', async (t) => {
   assert.equal(seedIfEmpty(database), 0);
   assert.equal((await (await request('/api/bookings')).json()).length, 1);
 });
+
+test('should show only the status for an existing booking number', async (t) => {
+  const { post, patch, request } = await setup(t);
+  const { id } = await (await post(booking())).json();
+
+  let response = await request(`/api/bookings/${id}/status`);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: 'booked' });
+
+  await patch(id, 'ready');
+  response = await request(`/api/bookings/${id}/status`);
+  assert.deepEqual(await response.json(), { status: 'ready' });
+});
+
+test('should reject invalid and unknown booking numbers when checking status', async (t) => {
+  const { request } = await setup(t);
+  for (const value of ['abc', '1.5', '-1', '1e3']) {
+    const response = await request(`/api/bookings/${value}/status`);
+    assert.equal(response.status, 400);
+    assert.match((await response.json()).error, /booking number/);
+  }
+  const response = await request('/api/bookings/9999/status');
+  assert.equal(response.status, 404);
+  assert.match((await response.json()).error, /booking number/);
+});

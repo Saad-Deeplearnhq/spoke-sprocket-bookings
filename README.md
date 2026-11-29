@@ -36,6 +36,13 @@ To check saved bookings, visit http://localhost:3000/api/bookings, or append a
 booking number (for example, http://localhost:3000/api/bookings/1) to view one
 booking.
 
+Customers can open the **Check repair status** link on the booking page, enter
+the booking number they were given and see whether the booking is booked, in
+progress, ready or collected. The page and its API
+(`GET /api/bookings/:id/status`) return only the status, not the customer's
+name, phone number or bike. Booking numbers are sequential and can be guessed,
+so this is not a login and should not be treated as private or secure.
+
 An empty database is automatically filled with 20 fictional sample bookings on
 startup. You can also run `npm run seed`; it adds samples only if there are no
 bookings and never replaces existing ones.
