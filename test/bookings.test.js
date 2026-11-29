@@ -66,6 +66,26 @@ test('creates and retrieves a booking with its saved number and default status',
   assert.equal((await request('/api/bookings/999999')).status, 404);
 });
 
+test('looks up bookings safely without reflecting names into HTML', async (t) => {
+  // What this does: check lookup names cannot change the SQL query or become executable HTML.
+  const { request, post } = await setup(t);
+  const created = await post(booking());
+  const { id } = await created.json();
+
+  const found = await request('/lookup?name=Alex%20Rider');
+  assert.deepEqual(await found.json(), [{ id, ...booking(), status: 'booked' }]);
+
+  const sqlInjection = await request(`/lookup?name=${encodeURIComponent("' OR 1=1 --")}`);
+  assert.equal(sqlInjection.status, 200);
+  assert.equal(await sqlInjection.text(), '<p>No booking found</p>');
+
+  const xssPayload = '<img src=x onerror=alert(1)>';
+  const notFound = await request(`/lookup?name=${encodeURIComponent(xssPayload)}`);
+  assert.equal(notFound.status, 200);
+  assert.equal(await notFound.text(), '<p>No booking found</p>');
+  assert.equal((await request('/lookup?name=Alex&name=Rider')).status, 400);
+});
+
 test('reports booking counts for every branch', async (t) => {
   // What this does: check branch counts before and after creating bookings.
   const { request, post, patch } = await setup(t);

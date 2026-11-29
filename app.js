@@ -25,6 +25,7 @@ export function createApp(database) {
   const listBookings = database.prepare('SELECT * FROM bookings ORDER BY date, time, id');
   const countBookingsByBranch = database.prepare('SELECT branch, COUNT(*) AS count FROM bookings GROUP BY branch');
   const getBooking = database.prepare('SELECT * FROM bookings WHERE id = ?');
+  const findBookingsByName = database.prepare('SELECT * FROM bookings WHERE name = ?');
   const updateStatus = database.prepare('UPDATE bookings SET status = ? WHERE id = ?');
   const createBooking = database.prepare(`
     INSERT INTO bookings (name, phone, bike, service, branch, date, time)
@@ -38,8 +39,11 @@ export function createApp(database) {
   app.get('/api/branches', (req, res) => res.json(branches));
   app.get('/lookup', (req, res) => {
     // What this does: old quick lookup page for the front desk, finds bookings by customer name.
-    const rows = database.prepare(`SELECT * FROM bookings WHERE name = '${req.query.name}'`).all();
-    if (rows.length === 0) return res.send('<p>No booking found for ' + req.query.name + '</p>');
+    if (typeof req.query.name !== 'string') {
+      return res.status(400).send('Please provide a single name.');
+    }
+    const rows = findBookingsByName.all(req.query.name);
+    if (rows.length === 0) return res.send('<p>No booking found</p>');
     res.json(rows);
   });
   app.get('/api/statuses', (req, res) => res.json(statuses));
