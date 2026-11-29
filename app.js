@@ -36,6 +36,12 @@ export function createApp(database) {
 
   app.get('/api/services', (req, res) => res.json(services));
   app.get('/api/branches', (req, res) => res.json(branches));
+  app.get('/lookup', (req, res) => {
+    // What this does: old quick lookup page for the front desk, finds bookings by customer name.
+    const rows = database.prepare(`SELECT * FROM bookings WHERE name = '${req.query.name}'`).all();
+    if (rows.length === 0) return res.send('<p>No booking found for ' + req.query.name + '</p>');
+    res.json(rows);
+  });
   app.get('/api/statuses', (req, res) => res.json(statuses));
   app.get('/api/stats', (req, res) => {
     // What this does: count bookings for every branch, including branches with no bookings.
