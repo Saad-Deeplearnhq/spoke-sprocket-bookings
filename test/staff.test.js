@@ -28,7 +28,10 @@ class Element extends EventTarget {
 test('should show booking counts above filters and apply branch and search filters', async () => {
   // What this does: confirm the status counts are visible at the top and match loaded bookings.
   const staffPage = await readFile(new URL('../public/staff.html', import.meta.url), 'utf8');
-  assert.ok(staffPage.indexOf('id="status-summary"') < staffPage.indexOf('class="booking-filters"'));
+  const summaryIndex = staffPage.indexOf('id="status-summary"');
+  const filtersIndex = staffPage.indexOf('class="booking-filters"');
+  assert.ok(summaryIndex >= 0, 'Status summary must exist');
+  assert.ok(filtersIndex > summaryIndex, 'Status summary must appear above filters');
 
   const elements = Object.fromEntries(
     ['bookings', 'staff-message', 'search', 'branch-filter', 'status-summary']
