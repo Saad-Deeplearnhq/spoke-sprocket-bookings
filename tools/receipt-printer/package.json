@@ -1,0 +1,10 @@
+{
+  "name": "receipt-printer",
+  "version": "1.0.0",
+  "description": "Old helper copied from the previous shop system: prints a paper receipt for a booking",
+  "private": true,
+  "dependencies": {
+    "lodash": "4.17.4",
+    "minimist": "0.0.8"
+  }
+}
