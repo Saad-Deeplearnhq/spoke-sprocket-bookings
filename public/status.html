@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check repair status | Spoke &amp; Sprocket</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/status.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">Spoke &amp; Sprocket</p>
+        <h1>Check your repair status</h1>
+        <p>Enter the booking number you were given when you booked.</p>
+      </header>
+
+      <form id="status-form" novalidate>
+        <div class="field">
+          <label for="booking-number">Booking number</label>
+          <input id="booking-number" name="booking-number" inputmode="numeric" autocomplete="off" required>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+        <button type="submit">Check status</button>
+      </form>
+
+      <p><a href="/">Back to booking</a></p>
+    </main>
+  </body>
+</html>
