@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Questions | Spoke &amp; Sprocket</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">Spoke &amp; Sprocket</p>
+        <h1>Common questions</h1>
+      </header>
+
+      <h2>How do I change my appointment?</h2>
+      <p>Call us on 555-0199 and we will move it for you.</p>
+
+      <h2>How long does a repair take?</h2>
+      <p>Most repairs are ready in two days.</p>
+    </main>
+    <script>
+      function showYear() {
+        document.querySelector('main').insertAdjacentHTML('beforeend', '<p>' + new Date().getFullYear() + '</p>');
+      }
+      showYear();
+    </script>
+  </body>
+</html>
