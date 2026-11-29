@@ -1,10 +1,12 @@
 const form = document.querySelector('#status-form');
 const input = document.querySelector('#booking-number');
 const message = document.querySelector('#message');
+let latestSubmission = 0;
 
 form.addEventListener('submit', async (event) => {
   // What this does: looks up the booking number and shows its status or a helpful message.
   event.preventDefault();
+  const submission = ++latestSubmission;
   message.textContent = '';
   const number = input.value.trim();
 
@@ -21,7 +23,9 @@ form.addEventListener('submit', async (event) => {
 
   try {
     const response = await fetch(`/api/bookings/${number}/status`);
+    if (submission !== latestSubmission) return;
     const data = await response.json();
+    if (submission !== latestSubmission) return;
     if (!response.ok) {
       message.textContent = data.error || 'Something went wrong. Please try again.';
       input.focus();
@@ -29,6 +33,8 @@ form.addEventListener('submit', async (event) => {
     }
     message.textContent = `Your booking status is: ${data.status}.`;
   } catch (error) {
-    message.textContent = 'We could not check your booking right now. Please check your connection and try again.';
+    if (submission === latestSubmission) {
+      message.textContent = 'We could not check your booking right now. Please check your connection and try again.';
+    }
   }
 });
