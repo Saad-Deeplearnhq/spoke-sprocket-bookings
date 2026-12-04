@@ -4,7 +4,7 @@
   "description": "Old helper copied from the previous shop system: prints a paper receipt for a booking",
   "private": true,
   "dependencies": {
-    "lodash": "4.17.4",
+    "lodash": "4.18.1",
     "minimist": "0.0.8"
   }
 }
